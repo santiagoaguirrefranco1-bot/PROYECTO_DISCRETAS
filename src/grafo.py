@@ -42,7 +42,6 @@ def validar_grafo(grafo):
                 raise ValueError(f"Arista asimétrica: {nodos}-{nodos_vecinos} con peso {peso}")
     return True
 
-
 # Descripción de la función: cuenta las aristas del grafo no dirigido
 # Parámetros: grafo (diccionario de listas de adyacencia)
 # Resultado: int con el número de aristas 
@@ -51,7 +50,33 @@ def contar_aristas(grafo):
     suma_grados = sum(len(vecinos) for vecinos in grafo.values())
     return suma_grados // 2
 
+# Descripción de la función: cambia el peso de una arista en ambos sentidos
+# Parámetros: grafo, nodos, nodos_vecinos, nuevo_peso
+# Resultado: modifica el grafo en el lugar; ValueError si la arista no existe
+#   o si el nuevo peso no es positivo.
+# Ejemplo: actualizar_peso(grafo, "D", "F", 500) -> D-F y F-D pasan a 500
+def actualizar_peso(grafo, nodos, nodos_vecinos, nuevo_peso):
+    if nuevo_peso <= 0:
+        raise ValueError("El nuevo peso debe ser positivo")
+    if nodos not in grafo or nodos_vecinos not in grafo:
+        raise ValueError("Alguno de los nodos no existe en el grafo")
+    # Buscar la arista nodos-nodos_vecinos en la lista de nodos
+    encontrada = False
+    for i in range(len(grafo[nodos])):
+        vecino = grafo[nodos][i][0]      # primer elemento de la tupla: el vecino
+        if vecino == nodos_vecinos:
+            grafo[nodos][i] = (nodos_vecinos, nuevo_peso)   # reemplazar la tupla completa
+            encontrada = True
 
+    # Si nunca se encontró, la arista no existe
+    if not encontrada:
+        raise ValueError(f"La arista {nodos}-{nodos_vecinos} no existe")
+
+    # Hacer lo mismo en la lista de nodos_vecinos (el otro sentido)
+    for i in range(len(grafo[nodos_vecinos])):
+        vecino = grafo[nodos_vecinos][i][0]
+        if vecino == nodos:
+            grafo[nodos_vecinos][i] = (nodos, nuevo_peso)
 
 if __name__ == "__main__":
     g = crear_grafo_original()
