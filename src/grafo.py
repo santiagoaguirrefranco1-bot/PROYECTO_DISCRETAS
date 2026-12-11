@@ -32,12 +32,10 @@ def crear_grafo_original():
 def validar_grafo(grafo):
     for nodos, vecinos in grafo.items():
         for nodos_vecinos, peso in vecinos:
-            # valida si el vecino es nodo del grafo 
             if nodos_vecinos not in grafo:
                 raise ValueError(f"El nodo {nodos_vecinos} (vecino de {nodos}) no existe en el grafo")
             if peso <= 0:
                 raise ValueError(f"Peso no positivo en la arista {nodos}-{nodos_vecinos}: {peso}")
-            # debe existir (nodos, peso) en la lista de nodos_vecinos
             if (nodos, peso) not in grafo[nodos_vecinos]:
                 raise ValueError(f"Arista asimétrica: {nodos}-{nodos_vecinos} con peso {peso}")
     return True
@@ -60,19 +58,16 @@ def actualizar_peso(grafo, nodos, nodos_vecinos, nuevo_peso):
         raise ValueError("El nuevo peso debe ser positivo")
     if nodos not in grafo or nodos_vecinos not in grafo:
         raise ValueError("Alguno de los nodos no existe en el grafo")
-    # Buscar la arista nodos-nodos_vecinos en la lista de nodos
     encontrada = False
     for i in range(len(grafo[nodos])):
-        vecino = grafo[nodos][i][0]      # primer elemento de la tupla: el vecino
+        vecino = grafo[nodos][i][0]     
         if vecino == nodos_vecinos:
-            grafo[nodos][i] = (nodos_vecinos, nuevo_peso)   # reemplazar la tupla completa
+            grafo[nodos][i] = (nodos_vecinos, nuevo_peso)  
             encontrada = True
 
-    # Si nunca se encontró, la arista no existe
     if not encontrada:
         raise ValueError(f"La arista {nodos}-{nodos_vecinos} no existe")
 
-    # Hacer lo mismo en la lista de nodos_vecinos (el otro sentido)
     for i in range(len(grafo[nodos_vecinos])):
         vecino = grafo[nodos_vecinos][i][0]
         if vecino == nodos:
