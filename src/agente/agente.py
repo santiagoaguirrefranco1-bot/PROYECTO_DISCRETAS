@@ -17,7 +17,8 @@ PROMPT_SISTEMA = (
     "2) No calcules, no corrijas y no inventes rutas, costos ni nodos. "
     "3) Si te piden algo que no está en los datos, responde: 'No tengo ese dato'. "
     "4) Responde en español, en máximo 5 líneas, indicando la ruta, el costo total "
-    "y el orden en que se seleccionaron los nodos."
+    "y el orden de selección de nodos tal como aparece en el resumen; "
+    "la ruta y el orden de selección son cosas distintas."
 )
 
 # Descripción de la función: calcula el costo de una ruta sumando los pesos de sus aristas
@@ -81,7 +82,8 @@ def consultar_ruta(consulta, grafo):
     tiempo_dijkstra = time.perf_counter_ns() - inicio
 
     if resultado["alcanzable"]:
-        resumen = f"Ruta: {' → '.join(resultado['ruta'])}. Costo total: {resultado['costo']}."
+        resumen = (f"Ruta: {' → '.join(resultado['ruta'])}. Costo total: {resultado['costo']}. "
+        f"Orden de selección de nodos: {', '.join(resultado['orden_extraccion'])}.")
     else:
         resumen = f"No existe ruta entre {origen} y {destino}."
 
@@ -135,8 +137,10 @@ def ejecutar_pruebas():
 def analizar_codigo(ruta_archivo):
     with open(ruta_archivo, "r", encoding="utf-8") as archivo:
         codigo = archivo.read()
-    salida_pruebas = ejecutar_pruebas()
+    salida_pruebas = ejecutar_pruebas() 
     resumen_pruebas = "\n".join(salida_pruebas.strip().splitlines()[-3:])
+    
+    
     observaciones = {}
     for nodo in ast.parse(codigo).body:
         if isinstance(nodo, ast.FunctionDef):
