@@ -1,5 +1,6 @@
 import json
 import time
+import re
 
 from src.dijkstra import dijkstra
 from src.grafo import crear_grafo_original
@@ -16,10 +17,55 @@ PROMPT_SISTEMA = (
     "y el orden en que se seleccionaron los nodos."
 )
 
+# Descripción de la función: calcula el costo de una ruta sumando los pesos de sus aristas
+# Parámetros: grafo (dict de listas de adyacencia), ruta (lista de nodos)
+# Resultado: int con el costo total, o None si alguna arista no existe en el grafo
+# Ejemplo: costo_de_ruta(grafo, ["P", "B", "D", "F", "V"]) -> 1310
+def costo_de_ruta(grafo, ruta):
+    total = 0
+    for i in range(len(ruta) - 1):
+        peso = None
+        for vecino, w in grafo.get(ruta[i], []):
+            if vecino == ruta[i + 1]:
+                peso = w
+        if peso is None:
+            return None
+        total += peso
+    return total
+
+
+# Descripción de la función: comprueba que la ruta y el costo del texto del modelo coincidan con Python
+# Parámetros: texto (str del modelo), resultado (dict de Dijkstra), grafo (dict de adyacencia)
+# Resultado: dict con "correcta" (bool) y "motivo" (str)
+# Ejemplo: validar_respuesta("P → B → D → F → V, costo 1310", r, g) -> {"correcta": True, ...}
+def validar_respuesta(texto, resultado, grafo):
+    rutas = re.findall(r"\b[A-Z](?:\s*(?:→|->|—|–|-|>)\s*[A-Z]\b)+", texto)
+    rutas = [re.findall(r"[A-Z]", r) for r in rutas]
+
+    if not resultado["alcanzable"]:
+        dice_no_hay = re.search(r"no existe|no hay|inalcanzable|no es posible", texto, re.IGNORECASE)
+        if len(rutas) == 0 and dice_no_hay:
+            return {"correcta": True, "motivo": "Informa correctamente que no hay ruta"}
+        return {"correcta": False, "motivo": "Python dice que no hay ruta y el modelo no lo informa bien"}
+
+    texto_limpio = re.sub(r"(?<=\d)[.,](?=\d{3})", "", texto)
+    numeros = [int(n) for n in re.findall(r"\d+", texto_limpio)]
+    costo_ok = resultado["costo"] in numeros
+
+    ruta_ok = False
+    for ruta in rutas:
+        if costo_de_ruta(grafo, ruta) == resultado["costo"] and ruta[0] == resultado["ruta"][0] \
+                and ruta[-1] == resultado["ruta"][-1]:
+            ruta_ok = True
+
+    if ruta_ok and costo_ok:
+        return {"correcta": True, "motivo": "Ruta y costo coinciden con Python"}
+    return {"correcta": False,
+            "motivo": f"ruta_ok={ruta_ok}, costo_ok={costo_ok} (Python: {resultado['ruta']}, {resultado['costo']})"}
 
 # Descripción de la función: atiende una consulta en lenguaje natural sobre la ruta de menor costo
-# Parámetros: consulta (str), grafo (dict de listas de adyacencia)
-# Resultado: dict con origen, destino, resultado (dict de Dijkstra), explicacion (str del modelo),
+# Parámetros: consulta , grafo 
+# Resultado: dict con origen, destino, resultado , explicacion (str del modelo),
 #            tiempo_dijkstra_ns y tiempo_total_ns
 # Ejemplo: consultar_ruta("ruta entre P y V", grafo)["resultado"]["costo"] -> 1310
 def consultar_ruta(consulta, grafo):
@@ -43,11 +89,13 @@ def consultar_ruta(consulta, grafo):
         "Explica el resultado siguiendo las reglas."
     )
     explicacion = consultar_modelo(PROMPT_SISTEMA, mensaje_usuario)
+    validacion = validar_respuesta(explicacion, resultado, grafo)
 
     return {
         "origen": origen,
         "destino": destino,
         "resultado": resultado,
+        "validacion": validacion,
         "explicacion": explicacion,
         "tiempo_dijkstra_ns": tiempo_dijkstra,
         "tiempo_total_ns": time.perf_counter_ns() - inicio_total,
@@ -61,3 +109,4 @@ if __name__ == "__main__":
     print("Modelo:", r["explicacion"])
     print("Tiempo Dijkstra (ns):", r["tiempo_dijkstra_ns"])
     print("Tiempo total (ms):", r["tiempo_total_ns"] / 1e6)
+    print("Validación:", "CORRECTA" if r["validacion"]["correcta"] else "INCORRECTA", "-", r["validacion"]["motivo"])
