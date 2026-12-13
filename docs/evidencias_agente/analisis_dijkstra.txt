@@ -1,0 +1,37 @@
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.010s
+
+OK
+
+== dijkstra ==
+Basado en la salida de las pruebas, puedo observar que el código está diseñado para realizar la búsqueda de la ruta dijkastra en un grafo. Aquí están las observaciones:
+
+1. **Función `dijkstra`**:
+   - **Comentarios**: 
+     - **1**: El código se compara con la función `dijkstra` en el archivo `src/dijkstra.py`.
+     - **2**: El código se compara con la función `dijkstra` en el archivo `src/dijkstra.py`.
+     - **3**: El código se compara con la función `dijkstra` en el archivo `src/dijkstra.py`.
+     - **4**: El código se compara con la función `dijkstra` en el archivo `src/dijkstra.py`.
+     - **5**: El código se compara con la función `dijkstra` en el archivo `src/dijkstra.py`.
+
+2. **Lógica y lógica de la función**:
+   - **1**: El código se compara con la lógica de la función `dijkstra` en el archivo `src/dijkstra.py`.
+   - **2**: El código se compara con la lógica de la función `dijkstra` en el archivo `src/dijkstra.py`.
+   - **3**: El código se compara con la lógica de la función `dijkstra` en el archivo `src/dijkstra.py`.
+   -
+
+== dijkstra_heapq ==
+Basado en la salida de las pruebas, puedo observar que el código está diseñado para realizar la búsqueda de la ruta dijórica en un grafo. Aquí están las observaciones:
+
+1. **Función `dijkstra_heapq`**:
+   - **Comentarios**: 
+     - **1**: El código se compara con la función `dijkstra` de Python, que es la implementación de la búsqueda de la ruta dijórica.
+     - **2**: La función `dijkstra_heapq` es la versión de la búsqueda de la ruta dijórica en un grafo con la estructura de datos `grafo`.
+     - **3**: La función `dijkstra_heapq` verifica si los nodos están en el grafo y si el nodo de origen y destino están en el grafo.
+     - **4**: La función `dijkstra_heapq` utiliza una cola para la búsqueda de la ruta dijórica.
+     - **5**: La función `dijkstra_heapq` devuelve una lista de nodos que forman la ruta dijórica.
+
+2. **Salida de las pruebas**:
+   - **1**: La salida de las pruebas indica que el código se ejecuta correctamente en 10 iteraciones en 0.010 segundos.
+   - **2**: La salida de las pruebas indica que el código se ejecuta correctamente en 10 iter

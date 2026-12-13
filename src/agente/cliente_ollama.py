@@ -10,7 +10,7 @@ import requests
 
 URL_OLLAMA = "http://localhost:11434/api/chat"
 MODELO = "qwen2.5:0.5b"  
-TIMEOUT_SEGUNDOS = 120
+TIMEOUT_SEGUNDOS = 300
 
 
 # Descripción de la función: envía un prompt al modelo local de Ollama y devuelve su respuesta
@@ -21,8 +21,8 @@ def consultar_modelo(sistema, usuario):
     cuerpo = {
         "model": MODELO,
         "stream": False,
-        # "think": False,   # descomentar si el modelo imprime su razonamiento
-        "options": {"temperature": 0},
+        "think": False,   # descomentar si el modelo imprime su razonamiento
+        "options": {"temperature": 0, "num_predict": 300},
         "messages": [
             {"role": "system", "content": sistema},
             {"role": "user", "content": usuario},

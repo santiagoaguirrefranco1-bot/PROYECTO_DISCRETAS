@@ -1,6 +1,9 @@
 import json
 import time
 import re
+import subprocess
+import sys
+import ast
 
 from src.dijkstra import dijkstra
 from src.grafo import crear_grafo_original
@@ -100,6 +103,58 @@ def consultar_ruta(consulta, grafo):
         "tiempo_dijkstra_ns": tiempo_dijkstra,
         "tiempo_total_ns": time.perf_counter_ns() - inicio_total,
     }
+
+PROMPT_ANALISIS = (
+    "Eres un revisor de código Python. Recibes un archivo y la salida de sus pruebas unitarias. "
+    "Reglas: 1) Basa tus observaciones SOLO en el código y en la salida de las pruebas. "
+    "2) No inventes errores: si no ves uno, dilo. "
+    "3) Comenta estructura, lógica, condiciones de funcionamiento y posibles errores. "
+    "4) Responde en español, en máximo 5 líneas."
+)
+
+
+# Descripción de la función: ejecuta las pruebas unitarias del proyecto con unittest
+# Parámetros: ninguno (se ejecuta desde la raíz del repositorio)
+# Resultado: str con la salida de las pruebas (unittest escribe en stderr)
+# Ejemplo: ejecutar_pruebas() -> "Ran 10 tests ... OK"
+def ejecutar_pruebas():
+    try:
+        proceso = subprocess.run(
+            [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-t", "."],
+            capture_output=True, text=True, timeout=60)
+        return proceso.stderr + proceso.stdout
+    except subprocess.TimeoutExpired:
+        return "Las pruebas tardaron más de 60 s y se cancelaron."
+
+
+# Descripción de la función: analiza un archivo .py con el modelo, función por función,
+#   contrastando con la salida de las pruebas unitarias
+# Parámetros: ruta_archivo (str, por ejemplo "src/dijkstra.py")
+# Resultado: dict con salida_pruebas (str) y observaciones (dict nombre_función -> texto del modelo)
+# Ejemplo: analizar_codigo("src/dijkstra.py")["observaciones"]["dijkstra"] -> "La función ..."
+def analizar_codigo(ruta_archivo):
+    with open(ruta_archivo, "r", encoding="utf-8") as archivo:
+        codigo = archivo.read()
+    salida_pruebas = ejecutar_pruebas()
+    resumen_pruebas = "\n".join(salida_pruebas.strip().splitlines()[-3:])
+    observaciones = {}
+    for nodo in ast.parse(codigo).body:
+        if isinstance(nodo, ast.FunctionDef):
+            fuente = ast.get_source_segment(codigo, nodo)
+            print(f"Analizando {nodo.name}()...", flush=True)
+            mensaje_usuario = (
+                f"Archivo: {ruta_archivo}, función: {nodo.name}\n"
+                f"--- CÓDIGO ---\n{fuente}\n"
+                f"--- SALIDA DE LAS PRUEBAS DEL PROYECTO ---\n{resumen_pruebas}\n"
+                "Da tus observaciones siguiendo las reglas."
+            )
+            observaciones[nodo.name] = consultar_modelo(PROMPT_ANALISIS, mensaje_usuario)
+    return {"salida_pruebas": salida_pruebas, "observaciones": observaciones}
+
+
+
+
+
 
 
 if __name__ == "__main__":
