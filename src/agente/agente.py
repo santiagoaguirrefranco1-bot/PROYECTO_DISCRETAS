@@ -16,9 +16,9 @@ PROMPT_SISTEMA = (
     "1) Usa EXCLUSIVAMENTE los datos que te entrega el usuario en el JSON y en el resumen. "
     "2) No calcules, no corrijas y no inventes rutas, costos ni nodos. "
     "3) Si te piden algo que no está en los datos, responde: 'No tengo ese dato'. "
-    "4) Responde en español, en máximo 5 líneas, indicando la ruta, el costo total "
-    "y el orden de selección de nodos tal como aparece en el resumen; "
-    "la ruta y el orden de selección son cosas distintas."
+    "4) Responde en español, en máximo 5 líneas. Primero escribe 'Ruta:' copiando exactamente "
+    "la RUTA DE MENOR COSTO y el COSTO TOTAL. Después escribe 'Orden de selección:' copiando "
+    "exactamente el ORDEN DE SELECCIÓN. Son dos cosas distintas: nunca uses una en lugar de la otra."
 )
 
 # Descripción de la función: calcula el costo de una ruta sumando los pesos de sus aristas
@@ -82,8 +82,9 @@ def consultar_ruta(consulta, grafo):
     tiempo_dijkstra = time.perf_counter_ns() - inicio
 
     if resultado["alcanzable"]:
-        resumen = (f"Ruta: {' → '.join(resultado['ruta'])}. Costo total: {resultado['costo']}. "
-        f"Orden de selección de nodos: {', '.join(resultado['orden_extraccion'])}.")
+        resumen = (f"RUTA DE MENOR COSTO (el camino): {' → '.join(resultado['ruta'])}. "
+            f"COSTO TOTAL: {resultado['costo']}. "
+            f"ORDEN DE SELECCIÓN (no es el camino): {', '.join(resultado['orden_extraccion'])}.")
     else:
         resumen = f"No existe ruta entre {origen} y {destino}."
 

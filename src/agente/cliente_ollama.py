@@ -21,7 +21,7 @@ def consultar_modelo(sistema, usuario):
     cuerpo = {
         "model": MODELO,
         "stream": False,
-        "think": False,   # descomentar si el modelo imprime su razonamiento
+        "think": False,   
         "options": {"temperature": 0, "num_predict": 300},
         "messages": [
             {"role": "system", "content": sistema},
@@ -30,7 +30,7 @@ def consultar_modelo(sistema, usuario):
     }
     try:
         respuesta = requests.post(URL_OLLAMA, json=cuerpo, timeout=TIMEOUT_SEGUNDOS)
-        respuesta.raise_for_status()
+        respuesta.raise_for_status() 
         return respuesta.json()["message"]["content"]
     except requests.exceptions.ConnectionError:
         return "ERROR: Ollama no está encendido (http://localhost:11434)."

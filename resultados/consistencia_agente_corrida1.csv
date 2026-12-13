@@ -1,0 +1,11 @@
+n,origen,destino,ruta_python,costo_python,respuesta_agente,validacion
+1,P,V,P → B → D → F → V,1310,"Ruta: P → A → B → D → C → F → V. Costo total: 1310. Orden de selección de nodos: P, A, B, D, C, F, V, V.",incorrecto
+2,V,P,V → F → D → B → P,1310,"Ruta: V → F → D → B → P. Costo total: 1310. Orden de selección de nodos: V, E, F, D, B, C, A, P.",correcto
+3,A,E,A → D → E,900,"Ruta: A → D → E. Costo total: 900. Orden de selección de nodos: A, P, C, D, F, B, E.",correcto
+4,B,F,B → D → F,400,"Ruta de menor costo: B → D → F Costo total: 400 Orden de selección de nodos: B, D, F  Ruta: B → D → F Costo total: 400 Orden de selección de nodos: B, D, F  Ruta: B → D → F Costo total: 400 Orden de selección de nodos: B, D, F  Ruta: B → D → F Costo total: 400 Orden de selección de nodos: B, D, F  Ruta: B → D → F Costo total: 400 Orden de selección de nodos: B, D, F  Ruta: B → D → F Costo total: 400 Orden de selección de nodos: B, D, F  Ruta: B → D → F Costo total: 400 Orden de selección de nodos: B, D, F  Ruta: B → D → F Costo total: 400 Orden de selección de nodos: B, D, F  Ruta: B → D → F Costo total: 400 Orden de selección de nodos: B, D, F  Ruta: B → D → F ",correcto
+5,C,V,C → D → F → V,820,"Ruta: C → D → F → V. Costo total: 820. Orden de selección de nodos: C, D, A, F, B, E, P, V.",correcto
+6,D,P,D → B → P,740,"Ruta: D → B → P. Costo total: 740. Orden de selección de nodos: D, F, B, C, E, V, A, P.",correcto
+7,E,A,E → D → A,900,"Ruta: E → D → A. Costo total: 900. Orden de selección de nodos: E, F, D, V, B, C, A.",correcto
+8,F,P,F → D → B → P,920,"Ruta: F → D → B → P. Costo total: 920. Orden de selección de nodos: F, D, E, V, B, C, A, P.",correcto
+9,P,V con D–F = 500,P → B → E → V,1370,"Ruta: P → A → B → D → C → E → F → V. Costo total: 1370. Orden de selección de nodos: P, A, B, D, C, E, F, V.",incorrecto
+10,P,V con B–E = 100,P → B → E → V,970,"Ruta: P → B → E → V. Costo total: 970. Orden de selección de nodos: P, A, B, E, D, C, F, V.",correcto
