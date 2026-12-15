@@ -1,0 +1,9 @@
+Modelo: qwen2.5:0.5b | Fecha: 2026-12-14 20:09
+
+Consulta: ruta de menor costo entre P y V
+Python: ['P', 'B', 'D', 'F', 'V'] costo=1310
+Orden de selección (Python): ['P', 'A', 'B', 'D', 'C', 'F', 'E', 'V']
+Modelo: Ruta: P → B → D → F → V. Costo: 1310. Orden de selección: P, A, B, D, C, F, E, V.
+Validación: CORRECTA - Ruta y costo coinciden con Python
+Tiempo Dijkstra (ns): 39300
+Tiempo total (ms): 6648.7
