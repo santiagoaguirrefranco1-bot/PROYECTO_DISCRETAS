@@ -1,4 +1,4 @@
-# Dijkstra + agente de IA local
+﻿# Dijkstra + agente de IA local
 
 Proyecto de **Matemáticas Discretas II** (Laboratorio 5, grupo 51), Universidad del Valle sede Tuluá.
 Docente: Luis Germán Toro Pareja.
@@ -41,7 +41,7 @@ El proyecto implementa el algoritmo de **Dijkstra desde cero** en Python (versi�
 ├── resultados/                        # CSV y gráficas generados
 └── docs/
     ├── conceptos/                     # Kruskal/Prim, flujo máximo, Fleury
-    └── evidencias_agente/             # logs y capturas de consultas del agente
+    └── evidencias_agente/             # logs de consultas del agente
 ```
 
 ## Requisitos
