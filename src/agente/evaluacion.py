@@ -1,3 +1,11 @@
+# PROYECTO DISCRETAS 2
+# Integrante1: Santiago Aguirre Franco – 2569276
+# Integrante2: Juan Jose Palma – 2569091
+# Integrante3: Sara Sofia Arcila – 2569267
+# Docente: Luis Germán Toro Pareja
+# Número de grupo: 51
+# Laboratorio 5
+
 import statistics
 import tracemalloc
 
