@@ -1,0 +1,4 @@
+Modelo: qwen2.5:0.5b | Fecha: 2026-12-14 20:09
+
+Pregunta: ¿Qué es el algoritmo de Dijkstra? (sin datos calculados por Python)
+Respuesta del modelo: El algoritmo de Dijkstra es un algoritmo de algoritmos de búsqueda en arcos que se utiliza para encontrar el camino más corto entre dos puntos en un grafo.
