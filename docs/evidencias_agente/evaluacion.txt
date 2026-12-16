@@ -1,4 +1,4 @@
-﻿Mediana Dijkstra (µs): 34.65
-Mediana agente total (µs): 2818.25695
-Promedio agente total (µs): 2841.2796
+﻿Mediana Dijkstra (ms): 34.65
+Mediana agente total (ms): 2818.25695
+Promedio agente total (ms): 2841.2796
 Memoria pico de Python en Dijkstra (KiB): 1.2734375
